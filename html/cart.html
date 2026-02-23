@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cart - ShopVista</title>
+
+<link rel="stylesheet" href="../css/style.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+
+<body>
+
+<header class="header">
+<nav class="nav">
+
+<a href="../html/home.html" class="brand">
+<span class="brand-logo"><i class="fa-solid fa-bag-shopping"></i></span>
+<span class="brand-name">ShopVista</span>
+</a>
+
+<button type="button" class="nav-toggle" id="navToggle" aria-label="Open menu" aria-expanded="false"><i class="fa-solid fa-bars"></i></button>
+<div class="nav-links" id="navLinks">
+<a href="../html/home.html">Home</a>
+<a href="../html/home.html#contact">Contact</a>
+</div>
+
+<div class="right right-cart-page">
+<span id="username"></span>
+<a href="../html/cart.html" class="cart-icon cart-icon-with-label" aria-current="page">
+<i class="fa-solid fa-cart-shopping"></i>
+<span id="cartCount" class="badge">0</span>
+<span class="cart-label-text">Your Cart</span>
+</a>
+<button type="button" id="logout" class="btn-logout">Logout</button>
+</div>
+
+</nav>
+</header>
+
+<div class="cart-page">
+    <div class="cart-page-header">
+        <h1><i class="fa-solid fa-shopping-cart"></i> Shopping Cart</h1>
+        <p id="cartItemCount" class="cart-item-count">0 items</p>
+    </div>
+
+    <div id="emptyCart" class="empty-cart">
+        <div class="empty-cart-icon"><i class="fa-solid fa-cart-shopping"></i></div>
+        <h2>Your cart is empty</h2>
+        <p>Looks like you haven't added any items to your cart yet.</p>
+        <a href="../html/home.html" class="empty-cart-btn"><i class="fa-solid fa-arrow-left"></i> Continue Shopping</a>
+    </div>
+
+    <div id="cartContent" class="cart-content" style="display: none;">
+        <div class="cart-items-section">
+            <div id="cartItems" class="cart-items-list"></div>
+            <a href="../html/home.html" class="continue-shopping"><i class="fa-solid fa-arrow-left"></i> Continue Shopping</a>
+        </div>
+
+        <aside class="cart-summary">
+            <h3><i class="fa-solid fa-receipt"></i> Order Summary</h3>
+            <div class="summary-row">
+                <span>Subtotal</span>
+                <span id="subtotalValue">$0.00</span>
+            </div>
+            <div class="summary-row">
+                <span><i class="fa-solid fa-truck"></i> Shipping</span>
+                <span id="shippingValue">Free</span>
+            </div>
+            <div class="summary-divider"></div>
+            <div class="summary-row summary-total">
+                <span>Total</span>
+                <span id="totalPrice">$0.00</span>
+            </div>
+            <button id="checkout" class="checkout-btn">
+                <i class="fa-solid fa-credit-card"></i> Proceed to Checkout
+            </button>
+        </aside>
+    </div>
+</div>
+
+<button id="scrollTop" type="button" aria-label="Scroll to top"><i class="fa-solid fa-arrow-up"></i></button>
+
+<script type="module" src="../js/cartPage.js"></script>
+<script>
+(function(){
+var t=document.getElementById("navToggle"),l=document.getElementById("navLinks");
+if(t&&l){t.addEventListener("click",function(){var o=l.classList.toggle("open");t.setAttribute("aria-expanded",o);t.querySelector("i").className=o?"fa-solid fa-times":"fa-solid fa-bars";});l.querySelectorAll("a").forEach(function(a){a.addEventListener("click",function(){l.classList.remove("open");t.querySelector("i").className="fa-solid fa-bars";});});}
+})();
+</script>
+<script>
+(function(){
+var sb=document.getElementById("scrollTop");
+if(sb){var th=window.innerWidth<=640?150:300;window.addEventListener("scroll",function(){sb.style.display=window.scrollY>th?"flex":"none";});sb.onclick=function(){window.scrollTo({top:0,behavior:"smooth"});}}
+var lo=document.getElementById("logout");
+if(lo)lo.addEventListener("click",function(){localStorage.removeItem("currentUser");window.location.href="../html/index.html";});
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ShopVista - Your Premium Online Store</title>
+
+<link rel="stylesheet" href="../css/style.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+
+<body>
+
+<header class="header">
+<nav class="nav">
+
+<a href="../html/home.html" class="brand">
+<span class="brand-logo"><i class="fa-solid fa-bag-shopping"></i></span>
+<span class="brand-name">ShopVista</span>
+</a>
+
+<button type="button" class="nav-toggle" id="navToggle" aria-label="Open menu" aria-expanded="false">
+<i class="fa-solid fa-bars"></i>
+</button>
+
+<div class="nav-links" id="navLinks">
+<a href="../html/home.html" class="active">Home</a>
+<a href="#contact">Contact</a>
+</div>
+
+<div class="search-box">
+<input type="text" id="searchHeader" name="searchHeader" placeholder="Search products...">
+<i class="fa-solid fa-magnifying-glass"></i>
+</div>
+
+<div class="right">
+
+<a href="../html/cart.html" class="cart-icon">
+<i class="fa-solid fa-cart-shopping"></i>
+<span id="cartCount" class="badge">0</span>
+</a>
+
+<span id="username"></span>
+<button id="logout">Logout</button>
+
+</div>
+
+</nav>
+</header>
+
+<section class="slider-section">
+<div class="slider">
+<div class="slider-inner">
+<div class="slider-slide active">
+<img src="https://images.unsplash.com/photo-1607082348824-0a96f2a4b9da?w=1400&q=85" alt="Shop Fashion">
+<div class="slider-content">
+<h3>New Season Collection</h3>
+<p>Discover the latest trends in fashion & lifestyle</p>
+</div>
+</div>
+<div class="slider-slide">
+<img src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=1400&q=85" alt="Premium Shopping">
+<div class="slider-content">
+<h3>Premium Shopping Experience</h3>
+<p>Quality products at unbeatable prices</p>
+</div>
+</div>
+<div class="slider-slide">
+<img src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=1400&q=85" alt="Online Store">
+<div class="slider-content">
+<h3>Free Shipping on Orders $50+</h3>
+<p>Shop now and enjoy fast delivery to your doorstep</p>
+</div>
+</div>
+</div>
+
+<div class="slider-arrows">
+<button type="button" id="sliderPrev" aria-label="Previous slide"><i class="fa-solid fa-chevron-left"></i></button>
+<button type="button" id="sliderNext" aria-label="Next slide"><i class="fa-solid fa-chevron-right"></i></button>
+</div>
+
+<div class="slider-dots" id="sliderDots"></div>
+</div>
+</section>
+
+<h2>Our Products</h2>
+
+<div class="page-layout">
+
+<aside class="sidebar">
+
+<h3>Categories</h3>
+<div id="categories"></div>
+
+<h3>Rating</h3>
+<div class="rating-filter">
+<label><input type="radio" name="rating" value="all" checked> All</label>
+<label><input type="radio" name="rating" value="4"> ⭐⭐⭐⭐+</label>
+<label><input type="radio" name="rating" value="3"> ⭐⭐⭐+</label>
+</div>
+
+<h3>Price</h3>
+<input type="range" id="priceFilter" min="0" max="1000">
+<p>Max: <span id="priceValue">1000</span>$</p>
+
+</aside>
+
+<div class="products-area">
+
+<div class="top-filters">
+<select id="sortBy">
+<option value="default">Sort By</option>
+<option value="priceLow">Price Low → High</option>
+<option value="priceHigh">Price High → Low</option>
+<option value="rating">Top Rating</option>
+</select>
+</div>
+
+<div id="products" class="products"></div>
+<p id="noResults" class="no-results">No products found</p>
+
+</div>
+
+</div>
+
+<div id="toast" class="toast">Product added to cart</div>
+<div id="pagination" class="pagination"></div>
+<button id="scrollTop">
+<i class="fa-solid fa-arrow-up"></i>
+</button>
+
+<section id="contact" class="contact">
+<h2>Contact Us</h2>
+
+<form id="contactForm">
+
+<input type="text" id="contactName" name="contactName" placeholder="Your Name" autocomplete="name" required>
+<input type="email" id="contactEmail" name="contactEmail" placeholder="Your Email" autocomplete="email" required>
+
+<textarea id="contactMessage" name="contactMessage" placeholder="Your Message" required></textarea>
+
+<button type="submit">Send Message</button>
+
+</form>
+
+</section>
+
+<footer class="footer">
+
+<div class="footer-container">
+
+<div>
+<h3>About ShopVista</h3>
+<p>Your trusted destination for quality products. We offer a premium shopping experience with fast delivery and excellent customer service.</p>
+</div>
+
+<div>
+<h3>Quick Links</h3>
+<a href="../html/home.html">Home</a>
+<a href="#contact">Contact</a>
+<a href="../html/cart.html">Cart</a>
+</div>
+
+<div>
+<h3>Follow Us</h3>
+<div class="social-icons">
+<i class="fa-brands fa-facebook-f" aria-label="Facebook"></i>
+<i class="fa-brands fa-instagram" aria-label="Instagram"></i>
+<i class="fa-brands fa-twitter" aria-label="Twitter"></i>
+</div>
+</div>
+
+</div>
+
+<p class="copyright">© 2026 ShopVista. All rights reserved.</p>
+
+</footer>
+
+<script type="module" src="../js/home.js"></script>
+<script>
+(function() {
+var navToggle = document.getElementById("navToggle");
+var navLinks = document.getElementById("navLinks");
+if (navToggle && navLinks) {
+  navToggle.addEventListener("click", function() {
+    var open = navLinks.classList.toggle("open");
+    navToggle.setAttribute("aria-expanded", open);
+    navToggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+    navToggle.querySelector("i").className = open ? "fa-solid fa-times" : "fa-solid fa-bars";
+  });
+  navLinks.querySelectorAll("a").forEach(function(a) {
+    a.addEventListener("click", function() {
+      navLinks.classList.remove("open");
+      navToggle.setAttribute("aria-expanded", "false");
+      navToggle.querySelector("i").className = "fa-solid fa-bars";
+    });
+  });
+}
+})();
+</script>
+<script>
+(function() {
+const slides = document.querySelectorAll(".slider-slide");
+const dotsContainer = document.getElementById("sliderDots");
+const prevBtn = document.getElementById("sliderPrev");
+const nextBtn = document.getElementById("sliderNext");
+let currentIndex = 0;
+let interval;
+
+function updateSlider() {
+slides.forEach((slide, i) => {
+slide.classList.toggle("active", i === currentIndex);
+});
+dotsContainer.querySelectorAll("span").forEach((dot, i) => {
+dot.classList.toggle("active", i === currentIndex);
+});
+}
+
+function nextSlide() {
+currentIndex = (currentIndex + 1) % slides.length;
+updateSlider();
+}
+
+function prevSlide() {
+currentIndex = (currentIndex - 1 + slides.length) % slides.length;
+updateSlider();
+}
+
+slides.forEach((_, i) => {
+const dot = document.createElement("span");
+dot.setAttribute("aria-label", "Go to slide " + (i + 1));
+dot.addEventListener("click", () => {
+currentIndex = i;
+updateSlider();
+clearInterval(interval);
+interval = setInterval(nextSlide, 5000);
+});
+dotsContainer.appendChild(dot);
+});
+
+prevBtn.addEventListener("click", prevSlide);
+nextBtn.addEventListener("click", nextSlide);
+
+updateSlider();
+interval = setInterval(nextSlide, 5000);
+})();
+</script>
+
+</body>
+</html>
