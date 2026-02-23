@@ -4,7 +4,7 @@ import { getCurrentUser } from "../js/auth.js";
 
 const user = getCurrentUser();
 if (!user) {
-  window.location.href = "../html/index.html";
+  window.location.href = "index.html";
   throw new Error("redirect");
 }
 
@@ -29,7 +29,7 @@ const showUsername = () => {
   if (!user) return;
   const usernameEl = document.getElementById("username");
   if (usernameEl) {
-    usernameEl.innerHTML = `Hi, <a href="../html/profile.html">${user.name}</a>`;
+    usernameEl.innerHTML = `Hi, <a href="profile.html">${user.name}</a>`;
   }
 };
 
@@ -37,7 +37,7 @@ const logoutBtn = document.getElementById("logout");
 if (logoutBtn) {
   logoutBtn.addEventListener("click", () => {
     localStorage.removeItem("currentUser");
-    window.location.href = "../html/index.html";
+    window.location.href = "index.html";
   });
 }
 
@@ -75,7 +75,7 @@ const loadFavorites = async () => {
   container.innerHTML = favProductsList.map(p => {
     const favClass = favs.includes(p.id) ? "active" : "";
     return `
-    <div class="card" onclick="window.location.href='../html/product.html?id=${p.id}'">
+    <div class="card" onclick="window.location.href='product.html?id=${p.id}'">
       <i class="fa-solid fa-heart heart ${favClass}" onclick="toggleFavorite(event, ${p.id})"></i>
       <img src="${p.image}" alt="${p.title}">
       <h3>${p.title}</h3>
@@ -83,7 +83,7 @@ const loadFavorites = async () => {
       <p>⭐ ${p.rating.rate}</p>
       <div class="card-buttons">
         <button onclick="event.stopPropagation(); addToCartFromProfile(${p.id})">Add To Cart</button>
-        <a href="../html/product.html?id=${p.id}" onclick="event.stopPropagation()" class="viewBtn">View Details</a>
+        <a href="product.html?id=${p.id}" onclick="event.stopPropagation()" class="viewBtn">View Details</a>
       </div>
     </div>
     `;

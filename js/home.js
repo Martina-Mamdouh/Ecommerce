@@ -8,7 +8,7 @@ import { getCurrentUser} from "../js/auth.js";
 const user = getCurrentUser();
 
 if (!user) {
-  window.location.href = "../html/index.html";
+    window.location.href = "index.html";
 }
 
 const container = document.getElementById("products");
@@ -68,7 +68,7 @@ const renderProducts = (list) => {
             <i class="fa-solid fa-cart-plus"></i> Add To Cart
           </button>
 
-          <a href="../html/product.html?id=${product.id}"
+          <a href="product.html?id=${product.id}"
           onclick="event.stopPropagation()"
           class="viewBtn">
           View Details
@@ -86,7 +86,7 @@ const renderProducts = (list) => {
 
 
 window.openDetails = (id) => {
-    window.location.href = `../html/product.html?id=${id}`;
+    window.location.href = `product.html?id=${id}`;
 };
 
 
@@ -230,13 +230,13 @@ const applyFilters = () => {
 const showUsername = () => {
     document.getElementById(
         "username"
-    ).innerHTML = `Hi, <a href="../html/profile.html">${user.name}</a>`;
+    ).innerHTML = `Hi, <a href="profile.html">${user.name}</a>`;
 };
 
 
 document.getElementById("logout").addEventListener("click", () => {
     localStorage.removeItem("currentUser");
-    window.location.href = "../html/index.html";
+    window.location.href = "index.html";
 });
 
 

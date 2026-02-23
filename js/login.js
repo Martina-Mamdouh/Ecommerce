@@ -1,4 +1,4 @@
-import { showModal } from "./modal.js";
+import { showModal } from "../js/modal.js";
 
 const loginForm = document.getElementById("loginForm");
 const loginError = document.getElementById("loginError");
@@ -90,6 +90,6 @@ loginForm.addEventListener("submit", function (event) {
 
   localStorage.setItem("currentUser", JSON.stringify(user));
   showModal("success", "Welcome back!", `Login successful, ${user.name}! Redirecting to shop...`, () => {
-    window.location.href = "../html/home.html";
+    window.location.href = "home.html";
   });
 });

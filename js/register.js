@@ -1,4 +1,4 @@
-import { showModal } from "./modal.js";
+import { showModal } from "../js/modal.js";
 
 function setFieldError(fieldId, message) {
   const el = document.getElementById(fieldId);
@@ -151,6 +151,6 @@ registerForm.addEventListener("submit", function (event) {
   localStorage.setItem("users", JSON.stringify(users));
 
   showModal("success", "Account Created!", "Registration successful! You can now login.", () => {
-    window.location.href = "../html/index.html";
+    window.location.href = "index.html";
   });
 });

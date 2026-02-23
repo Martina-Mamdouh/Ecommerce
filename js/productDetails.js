@@ -25,9 +25,9 @@ const loadProduct = async () => {
 
   container.innerHTML = `
     <nav class="product-breadcrumb" aria-label="Breadcrumb">
-      <a href="../html/home.html">Home</a>
+      <a href="home.html">Home</a>
       <span class="breadcrumb-sep">/</span>
-      <a href="../html/home.html">${product.category}</a>
+      <a href="home.html">${product.category}</a>
       <span class="breadcrumb-sep">/</span>
       <span class="breadcrumb-current">${product.title.length > 40 ? product.title.slice(0, 40) + "…" : product.title}</span>
     </nav>
@@ -69,7 +69,7 @@ const loadProduct = async () => {
 const user = getCurrentUser();
 const usernameEl = document.getElementById("username");
 if (usernameEl && user) {
-  usernameEl.innerHTML = `Hi, <a href="../html/profile.html">${user.name}</a>`;
+  usernameEl.innerHTML = `Hi, <a href="profile.html">${user.name}</a>`;
 }
 
 loadProduct();

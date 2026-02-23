@@ -1,12 +1,12 @@
 import { getCart, saveCart, updateCartCount } from "../js/cart.js";
 import { getCurrentUser } from "../js/auth.js";
-import { showModal } from "./modal.js";
+import { showModal } from "../js/modal.js";
 
 const user = getCurrentUser();
 
 const usernameEl = document.getElementById("username");
 if (usernameEl && user) {
-  usernameEl.innerHTML = `Hi, <a href="../html/profile.html">${user.name}</a>`;
+  usernameEl.innerHTML = `Hi, <a href="profile.html">${user.name}</a>`;
 }
 
 const container = document.getElementById("cartItems");

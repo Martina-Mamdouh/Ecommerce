@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Cart - ShopVista</title>
 
-<link rel="stylesheet" href="../css/style.css">
+<link rel="stylesheet" href="css/style.css">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 </head>
 
@@ -14,20 +14,20 @@
 <header class="header">
 <nav class="nav">
 
-<a href="../html/home.html" class="brand">
+<a href="home.html" class="brand">
 <span class="brand-logo"><i class="fa-solid fa-bag-shopping"></i></span>
 <span class="brand-name">ShopVista</span>
 </a>
 
 <button type="button" class="nav-toggle" id="navToggle" aria-label="Open menu" aria-expanded="false"><i class="fa-solid fa-bars"></i></button>
 <div class="nav-links" id="navLinks">
-<a href="../html/home.html">Home</a>
-<a href="../html/home.html#contact">Contact</a>
+<a href="home.html">Home</a>
+<a href="home.html#contact">Contact</a>
 </div>
 
 <div class="right right-cart-page">
 <span id="username"></span>
-<a href="../html/cart.html" class="cart-icon cart-icon-with-label" aria-current="page">
+<a href="cart.html" class="cart-icon cart-icon-with-label" aria-current="page">
 <i class="fa-solid fa-cart-shopping"></i>
 <span id="cartCount" class="badge">0</span>
 <span class="cart-label-text">Your Cart</span>
@@ -48,13 +48,13 @@
         <div class="empty-cart-icon"><i class="fa-solid fa-cart-shopping"></i></div>
         <h2>Your cart is empty</h2>
         <p>Looks like you haven't added any items to your cart yet.</p>
-        <a href="../html/home.html" class="empty-cart-btn"><i class="fa-solid fa-arrow-left"></i> Continue Shopping</a>
+        <a href="home.html" class="empty-cart-btn"><i class="fa-solid fa-arrow-left"></i> Continue Shopping</a>
     </div>
 
     <div id="cartContent" class="cart-content" style="display: none;">
         <div class="cart-items-section">
             <div id="cartItems" class="cart-items-list"></div>
-            <a href="../html/home.html" class="continue-shopping"><i class="fa-solid fa-arrow-left"></i> Continue Shopping</a>
+            <a href="home.html" class="continue-shopping"><i class="fa-solid fa-arrow-left"></i> Continue Shopping</a>
         </div>
 
         <aside class="cart-summary">
@@ -81,7 +81,7 @@
 
 <button id="scrollTop" type="button" aria-label="Scroll to top"><i class="fa-solid fa-arrow-up"></i></button>
 
-<script type="module" src="../js/cartPage.js"></script>
+<script type="module" src="js/cartPage.js"></script>
 <script>
 (function(){
 var t=document.getElementById("navToggle"),l=document.getElementById("navLinks");
@@ -93,7 +93,7 @@ if(t&&l){t.addEventListener("click",function(){var o=l.classList.toggle("open");
 var sb=document.getElementById("scrollTop");
 if(sb){var th=window.innerWidth<=640?150:300;window.addEventListener("scroll",function(){sb.style.display=window.scrollY>th?"flex":"none";});sb.onclick=function(){window.scrollTo({top:0,behavior:"smooth"});}}
 var lo=document.getElementById("logout");
-if(lo)lo.addEventListener("click",function(){localStorage.removeItem("currentUser");window.location.href="../html/index.html";});
+if(lo)lo.addEventListener("click",function(){localStorage.removeItem("currentUser");window.location.href="index.html";});
 })();
 </script>
 </body>

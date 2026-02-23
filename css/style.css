@@ -1,3 +1,5 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Cairo:wght@400;500;600;700&display=swap');
+
 .toast {
     position: fixed !important;
     bottom: 30px !important;
@@ -20,9 +22,6 @@
     transform: translateY(0) !important;
 }
 
-
-
-@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Cairo:wght@400;500;600;700&display=swap');
 
 :root {
     --primary: #0d9488;
@@ -64,6 +63,7 @@ body {
     z-index: 100;
     background: var(--bg-card);
     box-shadow: var(--shadow);
+    transition: transform 0.2s;
 }
 
 .nav {
@@ -77,14 +77,12 @@ body {
 }
 
 .brand {
-    display: flex;
+    display: flex !important;
     align-items: center;
     gap: 12px;
     text-decoration: none;
-    color: var(--text);
-    font-weight: 700;
-    font-size: 1.5rem;
-    transition: transform 0.2s;
+    transition: all 0.2s;
+    flex-shrink: 0;
 }
 
 .brand:hover {
@@ -95,7 +93,7 @@ body {
 .brand-logo {
     width: 42px;
     height: 42px;
-    background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+    background: var(--primary);
     border-radius: var(--radius-sm);
     display: flex;
     align-items: center;
@@ -106,10 +104,8 @@ body {
 
 .brand-name {
     color: var(--primary);
-    background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
+    font-size: 1.5rem;
+    font-weight: 700;
 }
 
 .nav-links {
@@ -160,12 +156,14 @@ body {
 .search-box {
     display: flex;
     align-items: center;
-    background: var(--bg);
-    padding: 10px 18px;
+    background: #f1f5f9;
+    padding: 10px 24px;
     border-radius: 50px;
-    border: 1px solid var(--border);
-    transition: all 0.2s;
+    border: 1.5px solid transparent;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
     max-width: 320px;
+    flex-grow: 1;
+    margin: 0 20px;
 }
 
 .search-box:focus-within {
@@ -1247,13 +1245,19 @@ h2 {
 }
 
 .container .brand {
+    display: flex !important;
     justify-content: center;
-    margin-bottom: 32px;
+    align-items: center;
+    margin: 0 auto 32px;
+    width: fit-content;
 }
 
 .container h2 {
     margin: 0 0 28px 0;
-    font-size: 1.75rem;
+    font-size: 2rem;
+    font-weight: 700;
+    color: #222;
+    text-align: center;
 }
 
 .container form {
@@ -1472,8 +1476,8 @@ h2 {
 }
 
 .section-header h2 {
-    margin: 0 0 8px 0;
-    text-align: left;
+    margin: 0 0 28px 0;
+    font-size: 1.75rem;
     font-size: 1.35rem;
     display: flex;
     align-items: center;
